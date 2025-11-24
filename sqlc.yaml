@@ -1,0 +1,11 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries: "apps/api/queries"
+    schema: "infra/migrations"
+    gen:
+      go:
+        package: "db"
+        out: "apps/api/db"
+        sql_package: "pgx/v5"
+

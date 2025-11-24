@@ -1,0 +1,17 @@
+{
+  "name": "@opsforge/sdk-ts",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome format --write ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@biomejs/biome": "^1.4.0",
+    "typescript": "^5.3.3"
+  }
+}
+
