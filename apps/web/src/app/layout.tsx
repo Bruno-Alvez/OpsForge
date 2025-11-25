@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
 	title: 'OpsForge Dashboard',
-	description: 'Webhook and monitoring platform',
+	description: 'Webhook delivery and monitoring platform',
 };
 
 export default function RootLayout({
@@ -20,4 +20,3 @@ export default function RootLayout({
 		</html>
 	);
 }
-
