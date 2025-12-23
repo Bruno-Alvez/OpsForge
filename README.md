@@ -1,45 +1,135 @@
-nn# OpsForge
+# OpsForge
 
-Webhook delivery and monitoring platform built with Go, Next.js, and PostgreSQL.
+> **Enterprise-Grade Observability Platform for Webhooks, Integrations, and Infrastructure**
 
-## Stack
+[![Status](https://img.shields.io/badge/status-active%20development-yellow)](https://github.com)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-- **Backend**: Go 1.21 + Gin
-- **Worker**: Go background jobs
-- **Frontend**: Next.js 14 + TypeScript + TailwindCSS
+OpsForge is a comprehensive observability platform designed for modern DevOps teams. Monitor webhooks, APIs, and distributed infrastructure across multiple cloud providers with real-time insights, intelligent alerting, and advanced analytics.
+
+## Project Status
+
+**This project is currently under active development.** The frontend has been built from scratch with a premium, enterprise-grade design. Backend implementation is in progress.
+
+### What's Working
+
+- **Premium Frontend Dashboard** - Complete UI built with Next.js, TypeScript, and TailwindCSS
+- **Authentication Screens** - Beautiful login/signup pages with glassmorphism design
+- **Landing Page** - Professional SaaS landing page with pricing plans
+- **Dashboard Features**:
+  - Real-time infrastructure monitoring
+  - Webhook management interface
+  - Advanced analytics and charts
+  - Alert configuration
+  - SLO/SLI tracking
+  - Log aggregation
+  - User profile and settings
+
+### In Development
+
+-  Backend API implementation (Go + Gin)
+-  Webhook delivery engine
+-  Real-time WebSocket integration
+-  Database migrations and schema
+-  Authentication and authorization
+-  Infrastructure monitoring workers
+
+## Features
+
+### Core Capabilities
+
+- **Webhook Management** - Complete webhook lifecycle with retry policies, transformations, and monitoring
+- **Infrastructure Monitoring** - Multi-cloud support (AWS, Azure, GCP) with real-time status tracking
+- **Advanced Analytics** - Deep insights with latency distributions, failure heatmaps, and root cause analysis
+- **Smart Alerting** - Intelligent alerts with anomaly detection and multi-channel notifications
+- **SLO/SLI Tracking** - Service level objectives and indicators with error budget tracking
+- **Log Aggregation** - Centralized log search and analysis
+- **Real-time Updates** - Live metrics and event streaming
+
+### Design Philosophy
+
+- **Premium Aesthetic** - Dark theme inspired by GitHub, VSCode, and JetBrains IDEs
+- **Glassmorphism** - Modern glass-effect UI components
+- **Cinematic Animations** - Smooth, professional transitions using Framer Motion
+- **Responsive Design** - Optimized for all screen sizes
+- **Enterprise-Grade UX** - Clean, intuitive interface for professional teams
+
+## Tech Stack
+
+### Frontend
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript (strict mode)
+- **Styling**: TailwindCSS
+- **UI Components**: Shadcn/ui
+- **Animations**: Framer Motion
+- **Charts**: Recharts
+
+### Backend (In Progress)
+- **Language**: Go 1.21+
+- **Framework**: Gin
 - **Database**: PostgreSQL (Supabase compatible)
-- **Observability**: Prometheus + OpenTelemetry + Grafana
+- **ORM**: pgx (no ORM, direct SQL)
+- **Observability**: Prometheus + OpenTelemetry
+- **Logging**: Zap
+
+### Infrastructure
 - **Monorepo**: Turborepo
+- **Database**: PostgreSQL
+- **Monitoring**: Prometheus + Grafana
+- **Containerization**: Docker & Docker Compose
 
 ## Project Structure
 
 ```
-repo/
- ├── apps/
- │     ├── api/         → Go + Gin HTTP service
- │     ├── worker/      → Go background jobs
- │     └── web/         → Next.js + TypeScript dashboard
- ├── internal/           → shared Go libraries
- ├── packages/
- │     ├── ui/          → shared UI library (shadcn + tailwind)
- │     ├── sdk-ts/      → TypeScript client SDK
- │     └── sdk-go/      → Go client SDK
- ├── infra/
- │     ├── migrations/  → SQL migrations (Supabase/PostgreSQL)
- │     └── dev/         → docker-compose, local tools
+OpsForge/
+├── apps/
+│   ├── api/              # Go + Gin HTTP service (in development)
+│   ├── worker/           # Go background jobs (in development)
+│   └── web/              # Next.js dashboard 
+(complete)
+├── internal/             # Shared Go libraries
+├── packages/
+│   ├── ui/              # Shared UI components
+│   ├── sdk-ts/          # TypeScript client SDK
+│   └── sdk-go/          # Go client SDK
+├── infra/
+│   ├── migrations/      # SQL migrations
+│   └── dev/             # Docker Compose, local tooling
+└── README.md
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Go 1.21+
 - Node.js 18+
+- Go 1.21+ (for backend development)
 - Docker & Docker Compose
+- PostgreSQL (or use Supabase)
 
-### Setup
+### Frontend Development
 
-1. **Start infrastructure services:**
+1. **Install dependencies:**
+   ```bash
+   cd apps/web
+   npm install
+   ```
+
+2. **Run development server:**
+   ```bash
+   npm run dev
+   ```
+
+3. **Open in browser:**
+   ```
+   http://localhost:3000
+   ```
+
+### Backend Development (Coming Soon)
+
+Backend services are currently in development. Once ready:
+
+1. **Start infrastructure:**
    ```bash
    docker-compose -f infra/dev/docker-compose.yml up -d
    ```
@@ -50,81 +140,31 @@ repo/
    psql $DATABASE_URL -f infra/migrations/001_init.sql
    ```
 
-3. **Install dependencies:**
+3. **Run services:**
    ```bash
-   npm install
-   go mod download
+   make dev  # Runs API, Worker, and Web
    ```
 
-4. **Set up environment variables:**
-   ```bash
-   cp apps/api/.env.example apps/api/.env
-   cp apps/worker/.env.example apps/worker/.env
-   cp apps/web/.env.example apps/web/.env.local
-   ```
+## Documentation
 
-5. **Run all services:**
-   ```bash
-   make dev
-   ```
+- **Frontend**: Built with Next.js App Router, TypeScript, and TailwindCSS
+- **Components**: Reusable UI components in `packages/ui`
+- **Styling**: Custom glassmorphism utilities in `globals.css`
 
-   Or run individually:
-   ```bash
-   make api      # API server on :8080
-   make worker   # Worker service
-   make web      # Next.js on :3000
-   ```
+## Contributing
 
-## Services
-
-- **API**: `http://localhost:8080`
-- **Web Dashboard**: `http://localhost:3000`
-- **Prometheus**: `http://localhost:9090`
-- **Grafana**: `http://localhost:3001` (admin/admin)
-- **Adminer**: `http://localhost:8081`
-
-## Commands
-
-- `make api` - Run API server
-- `make worker` - Run worker service
-- `make web` - Run Next.js frontend
-- `make dev` - Run all services
-- `make migrate` - Run database migrations
-- `make lint` - Run linters (Go, TypeScript)
-- `make clean` - Clean build artifacts
-
-## Observability
-
-The platform includes comprehensive observability:
-
-- **Prometheus metrics** exposed at `/metrics` on both API and Worker
-- **OpenTelemetry** integration with Prometheus exporter
-- **Grafana dashboards** for visualization
-
-Metrics tracked:
-- HTTP request duration and count
-- Worker job execution duration and success/failure
-- Database query duration
-- Event delivery latency
-- Retry/backoff metrics
-
-## Development
-
-### Go Development
-
-The project uses:
-- `golangci-lint` for linting
-- Structured logging with `zap`
-- `pgx` for database access
-
-### TypeScript Development
-
-The project uses:
-- `biome` for formatting and linting
-- `prettier` for code formatting
-- Strict TypeScript configuration
+This project is in active development. Contributions are welcome once the core architecture is stabilized.
 
 ## License
 
-See LICENSE file.
+See [LICENSE](LICENSE) file for details.
 
+## Acknowledgments
+
+- Design inspiration from GitHub, VSCode, and modern SaaS platforms
+- UI components from [shadcn/ui](https://ui.shadcn.com/)
+- Icons from [Lucide](https://lucide.dev/)
+
+---
+
+**Note**: This project is under active development. Features and APIs may change without notice. The frontend is production-ready, but backend services are still being implemented.
